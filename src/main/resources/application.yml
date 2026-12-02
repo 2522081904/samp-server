@@ -6,11 +6,15 @@ server:
 spring:
   application:
     name: samp-server
+  profiles:
+    # 本地开发默认加载 application-local.yml（含真实口令，不入库）
+    # 部署时用环境变量 SPRING_PROFILES_ACTIVE 指定其他 profile
+    active: ${SPRING_PROFILES_ACTIVE:local}
   datasource:
     driver-class-name: com.mysql.cj.jdbc.Driver
-    url: jdbc:mysql://127.0.0.1:3307/samp?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true&useSSL=false
-    username: samp
-    password: Samp@2026
+    url: jdbc:mysql://${DB_HOST:127.0.0.1}:${DB_PORT:3307}/${DB_NAME:samp}?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true&useSSL=false
+    username: ${DB_USERNAME}
+    password: ${DB_PASSWORD}
     hikari:
       maximum-pool-size: 10
       minimum-idle: 2
@@ -27,8 +31,9 @@ mybatis:
 
 samp:
   jwt:
-    secret: c2FtcC1zZXJ2ZXItand0LXNlY3JldC1rZXktZzAyLTIwMjYtMTItMDItc2VjdXJl
-    expire-seconds: 7200
+    # 签发密钥（base64，解出至少 32 字节）；由环境变量 JWT_SECRET 提供
+    secret: ${JWT_SECRET}
+    expire-seconds: ${JWT_EXPIRE_SECONDS:7200}
   openapi:
     # 开放接口签名时间窗（秒）
     sign-window-seconds: 300
@@ -38,4 +43,3 @@ samp:
 logging:
   level:
     root: INFO
-    com.cqgc.samp: DEBUG

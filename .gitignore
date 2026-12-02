@@ -30,3 +30,6 @@ logs/
 .DS_Store
 Thumbs.db
 desktop.ini
+
+# 本地凭据配置（口令/密钥不入库）
+src/main/resources/application-local.yml

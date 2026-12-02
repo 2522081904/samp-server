@@ -1,0 +1,1 @@
+{"strategyName":"自动灌溉-3号棚-__RUN_TAG__","plotId":3,"deviceId":11,"metricCode":"SOIL_MOIST","operator":"LT","threshold":28,"action":"START","actionParams":"{\"duration\":15}","enabled":true}

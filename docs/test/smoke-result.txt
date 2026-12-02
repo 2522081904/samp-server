@@ -1,0 +1,144 @@
+G02 SAMP 后端冒烟测试   BASE_URL=http://127.0.0.1:8080
+执行时间：2026-12-02 09:54:06
+----------------------------------------------------------------------
+[PASS] #01 API-01 登录（admin/admin123）
+        expect HTTP=200 code=200 | actual HTTP=200 code=200
+        body: {"code":200,"message":"登录成功","data":{"token":"eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIxIiwidXNlcm5hbWUiOiJhZG1pbiIsInJvbGVDb2RlIjoiQURNSU4iLCJpYXQiOjE3OTYxNzY0NDYsImV4cCI6MTc5NjE4MzY0Nn0.65TGoPrqsUSWkHCNbSs7fBjWd_W_zwjjYR6DRboXbTo","expiresIn":7200,"userInfo":{"userId":1,"username":"admin","roleCode
+token 长度 = 176
+----------------------------------------------------------------------
+[PASS] #02 API-02 当前用户信息与权限树
+        expect HTTP=200 code=200 | actual HTTP=200 code=200
+        body: {"code":200,"message":"操作成功","data":{"userId":1,"username":"admin","realName":"系统管理员","roleCode":"ADMIN","roleName":"超级管理员","tenantCode":"T0001","tenantName":"重庆工程学院智慧农业示范基地","phone":"13800000001","email":"admin@cqgc.edu.cn","permissions":["btn
+[PASS] #03 【异常】账号或密码错误 → HTTP400/40102
+        expect HTTP=400 code=40102 | actual HTTP=400 code=40102
+        body: {"code":40102,"message":"账号或密码错误，还可尝试 4 次","data":null}
+[PASS] #04 【异常】参数校验失败 → HTTP400/40001
+        expect HTTP=400 code=40001 | actual HTTP=400 code=40001
+        body: {"code":40001,"message":"参数校验失败：tenantCode: 租户编码格式应为 T 加 4 位数字; password: 登录密码长度需在 6-50 之间; username: 登录账号不能为空; tenantCode: 租户编码不能为空; password: 登录密码不能为空; username: 登录账号长度需在 4-50 
+[PASS] #05 【异常】未登录 → HTTP401/40101
+        expect HTTP=401 code=40101 | actual HTTP=401 code=40101
+        body: {"code":40101,"message":"未登录或令牌已过期","data":null}
+----------------------------------------------------------------------
+[PASS] #06 API-03 设备列表（分页）
+        expect HTTP=200 code=200 | actual HTTP=200 code=200
+        body: {"code":200,"message":"操作成功","data":{"records":[{"deviceId":1,"deviceCode":"DEV-TEMP-001","deviceName":"1号棚温湿度传感器","deviceType":"SENSOR","plotId":1,"plotName":"1号棚","model":"SHT30","online":1,"status":"NORMAL","lastOnlineAt":"2026-12-02 08:55:00","safetyLocked":0,"lockRea
+[PASS] #07 API-05 遥测批量上报
+        expect HTTP=200 code=200 | actual HTTP=200 code=200
+        body: {"code":200,"message":"上报成功","data":{"deviceId":1,"deviceCode":"DEV-TEMP-001","received":2}}
+[PASS] #08 【异常】重复 X-Request-Id → HTTP409/40901
+        expect HTTP=409 code=40901 | actual HTTP=409 code=40901
+        body: {"code":40901,"message":"重复提交，请勿重试","data":null}
+[PASS] #09 API-06 最新遥测快照
+        expect HTTP=200 code=200 | actual HTTP=200 code=200
+        body: {"code":200,"message":"操作成功","data":[{"deviceId":1,"deviceCode":"DEV-TEMP-001","deviceName":"1号棚温湿度传感器","plotId":1,"plotName":"1号棚","metricCode":"HUMI","metricValue":65.00,"unit":"%","collectTime":"2026-12-02 09:40:00"},{"deviceId":1,"deviceCode":"DEV-TEMP-001","deviceNam
+[PASS] #10 API-07 历史遥测（分页）
+        expect HTTP=200 code=200 | actual HTTP=200 code=200
+        body: {"code":200,"message":"操作成功","data":{"records":[{"deviceId":1,"deviceCode":"DEV-TEMP-001","deviceName":"1号棚温湿度传感器","plotId":1,"plotName":"1号棚","metricCode":"HUMI","metricValue":65.00,"unit":"%","collectTime":"2026-12-02 09:40:00"},{"deviceId":1,"deviceCode":"DEV-TEMP-001"
+----------------------------------------------------------------------
+[PASS] #11 API-04 下发启停指令
+        expect HTTP=200 code=200 | actual HTTP=200 code=200
+        body: {"code":200,"message":"指令已下发","data":{"commandId":"CMD20261202003","status":"SENT","sentAt":"2026-12-02 09:54:14"}}
+[PASS] #12 【异常】指令重复提交 → HTTP409/40901
+        expect HTTP=409 code=40901 | actual HTTP=409 code=40901
+        body: {"code":40901,"message":"重复提交，请勿重试","data":null}
+[PASS] #13 【异常】设备安全锁 → HTTP423/42301
+        expect HTTP=423 code=42301 | actual HTTP=423 code=42301
+        body: {"code":42301,"message":"安全锁开启，禁止下发指令：阀门检修中，禁止远程下发","data":null}
+[PASS] #14 【异常】无 iot:control 权限 → HTTP403/40301
+        expect HTTP=403 code=40301 | actual HTTP=403 code=40301
+        body: {"code":40301,"message":"无访问权限：btn:iot:control","data":null}
+[PASS] #15 API-08 新增控制策略
+        expect HTTP=200 code=200 | actual HTTP=200 code=200
+        body: {"code":200,"message":"新增成功","data":{"strategyId":5,"strategyName":"自动灌溉-3号棚-095407","deviceId":11,"metricCode":"SOIL_MOIST","operator":"LT","threshold":28,"action":"START","enabled":true}}
+[PASS] #16 API-09 控制日志（分页）
+        expect HTTP=200 code=200 | actual HTTP=200 code=200
+        body: {"code":200,"message":"操作成功","data":{"records":[{"logId":6,"commandId":6,"commandNo":"CMD20261202003","deviceId":9,"deviceCode":"DEV-IRR-001","deviceName":"1号棚灌溉阀","plotId":1,"plotName":"1号棚","action":"START","result":"SENT","detail":"指令已下发等待回执：CMD2026120200
+----------------------------------------------------------------------
+[PASS] #17 API-10 地块列表
+        expect HTTP=200 code=200 | actual HTTP=200 code=200
+        body: {"code":200,"message":"操作成功","data":[{"plotId":1,"plotCode":"P001","plotName":"1号棚","areaMu":2.50,"crop":"番茄","soilType":"壤土","longitude":106.551200,"latitude":29.563100,"boundary":"[[106.5510,29.5628],[106.5515,29.5628],[106.5515,29.5634],[106.5510,29.5634]]","managerId":3,"mana
+----------------------------------------------------------------------
+[PASS] #18 API-11 创建农事计划
+        expect HTTP=200 code=200 | actual HTTP=200 code=200
+        body: {"code":200,"message":"计划创建成功","data":{"id":5,"no":"PL20261202001"}}
+[PASS] #19 API-12 工单打卡
+        expect HTTP=200 code=200 | actual HTTP=200 code=200
+        body: {"code":200,"message":"打卡成功","data":{"id":4,"no":"WO20261202001"}}
+----------------------------------------------------------------------
+[PASS] #20 API-13 农资出库
+        expect HTTP=200 code=200 | actual HTTP=200 code=200
+        body: {"code":200,"message":"出库成功","data":{"id":4,"no":"SB20261202001"}}
+[PASS] #21 API-14 农药使用登记
+        expect HTTP=200 code=200 | actual HTTP=200 code=200
+        body: {"code":200,"message":"登记成功","data":{"id":3,"no":"PST20261202001"}}
+----------------------------------------------------------------------
+[PASS] #22 API-15 采收批次登记
+        expect HTTP=200 code=200 | actual HTTP=200 code=200
+        body: {"code":200,"message":"批次登记成功","data":{"id":4,"no":"HC20261202-001"}}
+        新批次 ID = 4
+[PASS] #23 API-16 生成溯源码
+        expect HTTP=200 code=200 | actual HTTP=200 code=200
+        body: {"code":200,"message":"生成成功","data":["AG202612020000001","AG202612020000002"]}
+[PASS] #24 【异常】溯源码重复生成 → HTTP409/40901
+        expect HTTP=409 code=40901 | actual HTTP=409 code=40901
+        body: {"code":40901,"message":"重复提交，请勿重试","data":null}
+[PASS] #25 API-17 扫码溯源查询（匿名，无需 token）
+        expect HTTP=200 code=200 | actual HTTP=200 code=200
+        body: {"code":200,"message":"查询成功","data":{"batchNo":"HC20261101-01","plotName":"1号棚","crop":"番茄","inspections":[{"item":"农残","result":"合格"},{"item":"重金属镉","result":"合格"}],"traceEvents":[{"date":"2026-11-01","action":"修剪"}]}}
+[PASS] #26 【异常】溯源码不存在 → HTTP400/40001
+        expect HTTP=400 code=40001 | actual HTTP=400 code=40001
+        body: {"code":40001,"message":"溯源码不存在或已作废","data":null}
+[PASS] #27 API-18 检测报告录入
+        expect HTTP=200 code=200 | actual HTTP=200 code=200
+        body: {"code":200,"message":"检测报告录入成功","data":{"id":5,"no":"IR20261202001"}}
+----------------------------------------------------------------------
+[PASS] #28 API-19 告警列表（分页）
+        expect HTTP=200 code=200 | actual HTTP=200 code=200
+        body: {"code":200,"message":"操作成功","data":{"records":[{"alarmId":5,"alarmNo":"AL20261202003","targetType":"PLOT","targetId":5,"targetName":"5号露地","alarmType":"THRESHOLD","level":"WARN","content":"5号露地土壤湿度 22% 低于阈值 25%","status":"HANDLED","handleByName":"监管一号","h
+[PASS] #29 API-20 告警处置
+        expect HTTP=200 code=200 | actual HTTP=200 code=200
+        body: {"code":200,"message":"处置成功","data":{"alarmId":3,"alarmNo":"AL20261202001","status":"HANDLED","handleAt":"2026-12-02 09:54:28"}}
+----------------------------------------------------------------------
+[PASS] #30 API-21 病虫害识别
+        expect HTTP=200 code=200 | actual HTTP=200 code=200
+        body: {"code":200,"message":"识别完成","data":{"diagnosisNo":"DG20261202001","diseaseCode":"BLIGHT","diseaseName":"晚疫病","confidence":0.79,"suggestion":"立即清除病株并带出棚外销毁；使用代森锰锌或烯酰吗啉交替喷雾，间隔 7 天；降低棚内湿度至 85% 以下，避�
+[PASS] #31 API-22 报表导出（JSON）
+        expect HTTP=200 code=200 | actual HTTP=200 code=200
+        body: {"code":200,"message":"导出成功","data":{"reportType":"harvest","generatedAt":"2026-12-02 09:54:30","total":4,"columns":["批次号","地块","作物","采收日期","采收量(kg)","等级","状态"],"rows":[["HC20261202-001","3号棚","番茄","2026-12-02","320.50","A","NORMAL"],["HC20261201-0
+[PASS] #32 API-22 报表导出（CSV，中文表头 + BOM 应答）
+        body: ﻿批次号,地块,作物,采收日期,采收量(kg),等级,状态
+HC20261202-001,3号棚,番茄,2026-12-02,320.50,A,NORMAL
+HC20261201-01,3号棚,番茄,2026-12-01,1420.00,B,NORMAL
+HC20261115-01,1
+----------------------------------------------------------------------
+[PASS] #33 API-23 订单发货
+        expect HTTP=200 code=200 | actual HTTP=200 code=200
+        body: {"code":200,"message":"发货成功","data":{"orderId":1,"orderNo":"OD20261120001","status":"SHIPPED","expressNo":"SF1234567890","shipAt":"2026-12-02 09:54:31"}}
+[PASS] #34 【异常】订单重复发货 → HTTP409/40901
+        expect HTTP=409 code=40901 | actual HTTP=409 code=40901
+        body: {"code":40901,"message":"重复提交，请勿重试","data":null}
+----------------------------------------------------------------------
+[PASS] #35 API-25 用户列表（分页）
+        expect HTTP=200 code=200 | actual HTTP=200 code=200
+        body: {"code":200,"message":"操作成功","data":{"records":[{"userId":1,"username":"admin","realName":"系统管理员","phone":"13800000001","email":"admin@cqgc.edu.cn","roleCode":"ADMIN","roleName":"超级管理员","status":1,"lastLoginAt":"2026-12-02 09:54:06","createTime":"2026-12-02 09:54:04"},{"u
+[PASS] #36 API-25 新增用户
+        expect HTTP=200 code=200 | actual HTTP=200 code=200
+        body: {"code":200,"message":"新增成功","data":{"userId":10,"username":"smoke1796176447","realName":"冒烟测试员","phone":"13900000001","email":"smoke@cqgc.edu.cn","roleCode":"FARMER","roleName":null,"status":1,"lastLoginAt":null,"createTime":"2026-12-02 09:54:33"}}
+----------------------------------------------------------------------
+        openapi body-md5-independent sign = 16d4d3c2724f8f9e0a42edf9b384108d3fd1be9a32132ed7b39d627e29ed3634
+[PASS] #37 API-26 追溯上报（HMAC-SHA256 验签）
+        expect HTTP=200 code=200 | actual HTTP=200 code=200
+        body: {"code":200,"message":"上报成功","data":{"receiptNo":"RC20261202001","received":2}}
+[PASS] #38 【异常】同批次重复上报 → HTTP409/40901
+        expect HTTP=409 code=40901 | actual HTTP=409 code=40901
+        body: {"code":40901,"message":"同一批次重复上报，首次回执号：RC20261202001","data":null}
+[PASS] #39 【异常】签名错误 → HTTP401/40101
+        expect HTTP=401 code=40101 | actual HTTP=401 code=40101
+        body: {"code":40101,"message":"AppKey 无效或签名校验失败","data":null}
+----------------------------------------------------------------------
+[PASS] #40 【异常】接口不存在 → HTTP404/40401
+        expect HTTP=404 code=40401 | actual HTTP=404 code=40401
+        body: {"code":40401,"message":"接口不存在：api/v1/nosuchpath","data":null}
+----------------------------------------------------------------------
+用例总数 = 40    通过 = 40    失败 = 0
+结果：全部通过

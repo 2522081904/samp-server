@@ -1,0 +1,316 @@
+newman
+
+G02-SAMP-API
+
+□ 00-认证 Auth
+└ API-01 登录成功（admin）
+  POST http://127.0.0.1:8080/api/v1/auth/login [200 OK, 565B, 601ms]
+  √  HTTP 200
+  √  业务码 200
+  √  返回 token
+  √  expiresIn=7200
+  √  userInfo 字段齐全
+
+└ API-01 登录成功（farmer01，权限用例前置）
+  POST http://127.0.0.1:8080/api/v1/auth/login [200 OK, 574B, 70ms]
+  √  HTTP 200
+  √  业务码 200
+  √  角色 FARMER
+
+└ API-01 异常：账号不存在（40102）
+  POST http://127.0.0.1:8080/api/v1/auth/login [400 Bad Request, 293B, 12ms]
+  √  HTTP 400
+  √  错误码 40102
+
+└ API-01 异常：参数校验失败（40001）
+  POST http://127.0.0.1:8080/api/v1/auth/login [400 Bad Request, 553B, 12ms]
+  √  HTTP 400
+  √  错误码 40001
+  √  消息含字段名
+
+└ API-02 获取当前用户信息与权限
+  GET http://127.0.0.1:8080/api/v1/auth/profile [200 OK, 5.09kB, 51ms]
+  √  HTTP 200
+  √  业务码 200
+  √  userId=1
+  √  permissions 非空
+  √  permissionTree 非空
+  √  含 iot:control 权限
+
+□ 01-设备 Device
+└ API-03 设备列表（分页）
+  GET http://127.0.0.1:8080/api/v1/devices?current=1&size=5 [200 OK, 1.65kB, 50ms]
+  √  HTTP 200
+  √  业务码 200
+  √  分页结构
+  √  设备字段齐全
+
+└ API-03 设备列表（关键字过滤）
+  GET http://127.0.0.1:8080/api/v1/devices?keyword=IRR&current=1&size=10 [200 OK, 880B, 11ms]
+  √  HTTP 200
+  √  业务码 200
+  √  命中灌溉阀
+
+└ API-03 异常：未登录（40101）
+  GET http://127.0.0.1:8080/api/v1/devices [401 Unauthorized, 335B, 6ms]
+  √  HTTP 401
+  √  错误码 40101
+
+□ 02-遥测 Telemetry
+└ API-05 遥测批量上报
+  POST http://127.0.0.1:8080/api/v1/telemetry/batch [200 OK, 353B, 68ms]
+  √  HTTP 200
+  √  业务码 200
+  √  received=2
+  √  deviceCode 回显
+
+└ API-05 幂等基准（固定 X-Request-Id）
+  POST http://127.0.0.1:8080/api/v1/telemetry/batch [200 OK, 353B, 19ms]
+  √  HTTP 200
+  √  业务码 200
+  √  received=1
+
+└ API-05 异常：重复提交（40901）
+  POST http://127.0.0.1:8080/api/v1/telemetry/batch [409 Conflict, 331B, 5ms]
+  √  HTTP 409
+  √  错误码 40901
+
+└ API-06 最新遥测快照
+  GET http://127.0.0.1:8080/api/v1/telemetry/latest?plotId=1 [200 OK, 1.52kB, 19ms]
+  √  HTTP 200
+  √  业务码 200
+  √  非空且含指标
+
+└ API-07 历史遥测（分页）
+  GET http://127.0.0.1:8080/api/v1/telemetry/history?deviceId=1&current=1&size=5 [200 OK, 1.37kB, 16ms]
+  √  HTTP 200
+  √  业务码 200
+  √  分页结构
+
+□ 03-控制 Control
+└ API-04 下发启停指令
+  POST http://127.0.0.1:8080/api/v1/devices/9/commands [200 OK, 378B, 30ms]
+  √  HTTP 200
+  √  业务码 200
+  √  commandId 形如 CMD+日期+序号
+  √  status=SENT
+  √  sentAt 存在
+
+└ API-04 幂等基准（固定 X-Request-Id）
+  POST http://127.0.0.1:8080/api/v1/devices/9/commands [200 OK, 378B, 25ms]
+  √  HTTP 200
+  √  业务码 200
+  √  status=SENT
+
+└ API-04 异常：重复提交（40901）
+  POST http://127.0.0.1:8080/api/v1/devices/9/commands [409 Conflict, 331B, 7ms]
+  √  HTTP 409
+  √  错误码 40901
+
+└ API-04 异常：安全锁（42301）
+  POST http://127.0.0.1:8080/api/v1/devices/11/commands [423 Locked (WebDAV) (RFC 4918), 391B, 17ms]
+  √  HTTP 423
+  √  错误码 42301
+  √  消息含安全锁
+
+└ API-04 异常：无权限（403 无 iot:control）
+  POST http://127.0.0.1:8080/api/v1/devices/9/commands [403 Forbidden, 332B, 15ms]
+  √  HTTP 403
+  √  错误码 40301
+
+└ API-08 新增控制策略
+  POST http://127.0.0.1:8080/api/v1/strategies [200 OK, 465B, 22ms]
+  √  HTTP 200
+  √  业务码 200
+  √  strategyId 回填
+  √  enabled=true
+
+└ API-09 控制日志（分页）
+  GET http://127.0.0.1:8080/api/v1/control/logs?current=1&size=5 [200 OK, 1.97kB, 19ms]
+  √  HTTP 200
+  √  业务码 200
+  √  分页结构
+  √  日志字段齐全
+
+□ 04-地块 Plot
+└ API-10 地块列表
+  GET http://127.0.0.1:8080/api/v1/plots [200 OK, 2.13kB, 11ms]
+  √  HTTP 200
+  √  业务码 200
+  √  6 块地块
+  √  地块字段齐全
+
+□ 05-农事 Farm
+└ API-11 创建农事计划
+  POST http://127.0.0.1:8080/api/v1/farm/plans [200 OK, 333B, 21ms]
+  √  HTTP 200
+  √  业务码 200
+  √  计划编号 PL 前缀
+  √  主键回填
+
+└ API-12 工单打卡
+  POST http://127.0.0.1:8080/api/v1/farm/orders/4/checkin [200 OK, 327B, 12ms]
+  √  HTTP 200
+  √  业务码 200
+  √  工单号回显
+
+□ 06-农资 Supply
+└ API-13 农资出库
+  POST http://127.0.0.1:8080/api/v1/supplies/outbound [200 OK, 327B, 16ms]
+  √  HTTP 200
+  √  业务码 200
+  √  出库单号 SB 前缀
+
+└ API-14 农药使用登记
+  POST http://127.0.0.1:8080/api/v1/pesticide/records [200 OK, 328B, 16ms]
+  √  HTTP 200
+  √  业务码 200
+  √  登记单号 PST 前缀
+
+□ 07-追溯 Trace
+└ API-15 采收批次登记
+  POST http://127.0.0.1:8080/api/v1/harvest/batches [200 OK, 334B, 14ms]
+  √  HTTP 200
+  √  业务码 200
+  √  批次号 HC 前缀
+
+└ API-16 生成溯源码（幂等基准）
+  POST http://127.0.0.1:8080/api/v1/trace/codes [200 OK, 339B, 21ms]
+  √  HTTP 200
+  √  业务码 200
+  √  返回 2 个溯源码
+  √  码格式 AG+日期+序号
+
+└ API-16 异常：重复提交（40901）
+  POST http://127.0.0.1:8080/api/v1/trace/codes [409 Conflict, 331B, 5ms]
+  √  HTTP 409
+  √  错误码 40901
+
+└ API-17 扫码溯源查询（匿名）
+  GET http://127.0.0.1:8080/api/v1/trace/AG202611010012301 [200 OK, 512B, 17ms]
+  √  HTTP 200
+  √  业务码 200
+  √  批次号一致
+  √  地块与作物
+  √  检测结论字段 item/result
+  √  农事事件字段 date/action
+  √  已脱敏（无生产者姓名/电话）
+
+└ API-17 异常：溯源码不存在（40001）
+  GET http://127.0.0.1:8080/api/v1/trace/AG000000000000000 [400 Bad Request, 302B, 6ms]
+  √  HTTP 400
+  √  错误码 40001
+  √  消息为溯源码不存在或已作废
+
+└ API-18 检测报告录入
+  POST http://127.0.0.1:8080/api/v1/inspect/reports [200 OK, 339B, 16ms]
+  √  HTTP 200
+  √  业务码 200
+  √  报告编号 IR 前缀
+
+□ 08-告警 Alarm
+└ API-19 告警列表（分页）
+  GET http://127.0.0.1:8080/api/v1/alarms?current=1&size=5 [200 OK, 1.93kB, 12ms]
+  √  HTTP 200
+  √  业务码 200
+  √  分页结构
+  √  告警字段齐全
+
+└ API-19 告警列表（按状态过滤）
+  GET http://127.0.0.1:8080/api/v1/alarms?status=OPEN&current=1&size=10 [200 OK, 1.23kB, 11ms]
+  √  HTTP 200
+  √  业务码 200
+  √  全部为 OPEN
+
+└ API-20 告警处置
+  POST http://127.0.0.1:8080/api/v1/alarms/3/handle [200 OK, 389B, 14ms]
+  √  HTTP 200
+  √  业务码 200
+  √  状态 HANDLED
+  √  handleAt 存在
+
+□ 09-分析 Analysis
+└ API-21 病虫害识别
+  POST http://127.0.0.1:8080/api/v1/ai/diagnose [200 OK, 631B, 16ms]
+  √  HTTP 200
+  √  业务码 200
+  √  诊断编号 DG 前缀
+  √  返回病害编码与置信度
+
+└ API-22 报表导出（JSON）
+  GET http://127.0.0.1:8080/api/v1/reports/export?reportType=harvest [200 OK, 766B, 8ms]
+  √  HTTP 200
+  √  业务码 200
+  √  含列与数据行
+
+□ 10-订单 Order
+└ API-23 订单发货（幂等基准）
+  PUT http://127.0.0.1:8080/api/v1/orders/1/ship [200 OK, 414B, 21ms]
+  √  HTTP 200
+  √  业务码 200
+  √  状态 SHIPPED
+  √  运单号回显
+  √  shipAt 存在
+
+└ API-23 异常：重复发货（40901）
+  PUT http://127.0.0.1:8080/api/v1/orders/1/ship [409 Conflict, 331B, 6ms]
+  √  HTTP 409
+  √  错误码 40901
+
+□ 11-用户 User
+└ API-25 用户列表（分页）
+  GET http://127.0.0.1:8080/api/v1/users?current=1&size=5 [200 OK, 1.48kB, 11ms]
+  √  HTTP 200
+  √  业务码 200
+  √  分页结构
+  √  不返回密码字段
+
+└ API-25 新增用户
+  POST http://127.0.0.1:8080/api/v1/users [200 OK, 525B, 72ms]
+  √  HTTP 200
+  √  业务码 200
+  √  账号回显
+  √  角色回显
+
+└ API-25 异常：账号重复（40901）
+  POST http://127.0.0.1:8080/api/v1/users [409 Conflict, 336B, 6ms]
+  √  HTTP 409
+  √  错误码 40901
+
+□ 12-开放接口 OpenAPI
+└ API-26 追溯数据上报（HMAC 验签）
+  POST http://127.0.0.1:8080/openapi/v1/trace/push [200 OK, 340B, 16ms]
+  √  HTTP 200
+  √  业务码 200
+  √  回执号 RC 前缀
+  √  received=2
+
+└ API-26 异常：同批次重复上报（40901）
+  POST http://127.0.0.1:8080/openapi/v1/trace/push [409 Conflict, 356B, 7ms]
+  √  HTTP 409
+  √  错误码 40901
+
+└ API-26 异常：签名错误（40101）
+  POST http://127.0.0.1:8080/openapi/v1/trace/push [401 Unauthorized, 336B, 8ms]
+  √  HTTP 401
+  √  错误码 40101
+
+┌─────────────────────────┬───────────────────┬──────────────────┐
+│                         │          executed │           failed │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│              iterations │                 1 │                0 │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│                requests │                44 │                0 │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│            test-scripts │                88 │                0 │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│      prerequest-scripts │                47 │                0 │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│              assertions │               148 │                0 │
+├─────────────────────────┴───────────────────┴──────────────────┤
+│ total run duration: 5.1s                                       │
+├────────────────────────────────────────────────────────────────┤
+│ total data received: 21.56kB (approx)                          │
+├────────────────────────────────────────────────────────────────┤
+│ average response time: 32ms [min: 5ms, max: 601ms, s.d.: 88ms] │
+└────────────────────────────────────────────────────────────────┘

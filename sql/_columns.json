@@ -1,0 +1,1964 @@
+{
+  "tables": [
+    {
+      "table": "bff_plot",
+      "label": "地块",
+      "source": "plots",
+      "rows": 8,
+      "cols": [
+        {
+          "col": "id",
+          "type": "BIGINT",
+          "field": "—"
+        },
+        {
+          "col": "biz_id",
+          "type": "VARCHAR(64)",
+          "field": "id"
+        },
+        {
+          "col": "name",
+          "type": "VARCHAR(64)",
+          "field": "name"
+        },
+        {
+          "col": "short_name",
+          "type": "VARCHAR(64)",
+          "field": "shortName"
+        },
+        {
+          "col": "crop",
+          "type": "VARCHAR(64)",
+          "field": "crop"
+        },
+        {
+          "col": "variety",
+          "type": "VARCHAR(64)",
+          "field": "variety"
+        },
+        {
+          "col": "area_mu",
+          "type": "DECIMAL(18,6)",
+          "field": "areaMu"
+        },
+        {
+          "col": "greenhouse",
+          "type": "TINYINT(1)",
+          "field": "greenhouse"
+        },
+        {
+          "col": "manager",
+          "type": "VARCHAR(64)",
+          "field": "manager"
+        },
+        {
+          "col": "soil",
+          "type": "VARCHAR(64)",
+          "field": "soil"
+        },
+        {
+          "col": "irrigation",
+          "type": "VARCHAR(64)",
+          "field": "irrigation"
+        },
+        {
+          "col": "code",
+          "type": "VARCHAR(64)",
+          "field": "code"
+        },
+        {
+          "col": "center_json",
+          "type": "TEXT",
+          "field": "center"
+        },
+        {
+          "col": "boundary_json",
+          "type": "TEXT",
+          "field": "boundary"
+        },
+        {
+          "col": "address",
+          "type": "VARCHAR(255)",
+          "field": "address"
+        },
+        {
+          "col": "updated_at",
+          "type": "DATETIME",
+          "field": "updatedAt"
+        },
+        {
+          "col": "updated_by",
+          "type": "VARCHAR(64)",
+          "field": "updatedBy"
+        },
+        {
+          "col": "create_time",
+          "type": "DATETIME",
+          "field": "—"
+        },
+        {
+          "col": "update_time",
+          "type": "DATETIME",
+          "field": "—"
+        }
+      ]
+    },
+    {
+      "table": "bff_device",
+      "label": "设备",
+      "source": "devices",
+      "rows": 48,
+      "cols": [
+        {
+          "col": "id",
+          "type": "BIGINT",
+          "field": "—"
+        },
+        {
+          "col": "biz_id",
+          "type": "VARCHAR(64)",
+          "field": "id"
+        },
+        {
+          "col": "code",
+          "type": "VARCHAR(64)",
+          "field": "code"
+        },
+        {
+          "col": "name",
+          "type": "VARCHAR(64)",
+          "field": "name"
+        },
+        {
+          "col": "type",
+          "type": "VARCHAR(64)",
+          "field": "type"
+        },
+        {
+          "col": "type_name",
+          "type": "VARCHAR(64)",
+          "field": "typeName"
+        },
+        {
+          "col": "category",
+          "type": "VARCHAR(64)",
+          "field": "category"
+        },
+        {
+          "col": "category_name",
+          "type": "VARCHAR(64)",
+          "field": "categoryName"
+        },
+        {
+          "col": "status",
+          "type": "VARCHAR(64)",
+          "field": "status"
+        },
+        {
+          "col": "status_name",
+          "type": "VARCHAR(64)",
+          "field": "statusName"
+        },
+        {
+          "col": "online",
+          "type": "TINYINT(1)",
+          "field": "online"
+        },
+        {
+          "col": "last_seen",
+          "type": "DATETIME",
+          "field": "lastSeen"
+        },
+        {
+          "col": "plot_id",
+          "type": "VARCHAR(64)",
+          "field": "plotId"
+        },
+        {
+          "col": "plot_name",
+          "type": "VARCHAR(64)",
+          "field": "plotName"
+        },
+        {
+          "col": "crop",
+          "type": "VARCHAR(64)",
+          "field": "crop"
+        },
+        {
+          "col": "firmware",
+          "type": "VARCHAR(64)",
+          "field": "firmware"
+        },
+        {
+          "col": "install_date",
+          "type": "DATE",
+          "field": "installDate"
+        },
+        {
+          "col": "signal",
+          "type": "BIGINT",
+          "field": "signal"
+        },
+        {
+          "col": "ip",
+          "type": "VARCHAR(64)",
+          "field": "ip"
+        },
+        {
+          "col": "manufacturer",
+          "type": "VARCHAR(64)",
+          "field": "manufacturer"
+        },
+        {
+          "col": "last_maintain_at",
+          "type": "DATE",
+          "field": "lastMaintainAt"
+        },
+        {
+          "col": "create_time",
+          "type": "DATETIME",
+          "field": "—"
+        },
+        {
+          "col": "update_time",
+          "type": "DATETIME",
+          "field": "—"
+        }
+      ]
+    },
+    {
+      "table": "bff_alarm",
+      "label": "告警",
+      "source": "alarms",
+      "rows": 60,
+      "cols": [
+        {
+          "col": "id",
+          "type": "BIGINT",
+          "field": "—"
+        },
+        {
+          "col": "biz_id",
+          "type": "VARCHAR(64)",
+          "field": "id"
+        },
+        {
+          "col": "alarm_no",
+          "type": "VARCHAR(64)",
+          "field": "alarmNo"
+        },
+        {
+          "col": "level",
+          "type": "VARCHAR(64)",
+          "field": "level"
+        },
+        {
+          "col": "level_name",
+          "type": "VARCHAR(64)",
+          "field": "levelName"
+        },
+        {
+          "col": "type",
+          "type": "VARCHAR(64)",
+          "field": "type"
+        },
+        {
+          "col": "type_name",
+          "type": "VARCHAR(64)",
+          "field": "typeName"
+        },
+        {
+          "col": "content",
+          "type": "VARCHAR(255)",
+          "field": "content"
+        },
+        {
+          "col": "device_code",
+          "type": "VARCHAR(64)",
+          "field": "deviceCode"
+        },
+        {
+          "col": "device_name",
+          "type": "VARCHAR(64)",
+          "field": "deviceName"
+        },
+        {
+          "col": "plot_id",
+          "type": "VARCHAR(64)",
+          "field": "plotId"
+        },
+        {
+          "col": "plot_name",
+          "type": "VARCHAR(64)",
+          "field": "plotName"
+        },
+        {
+          "col": "metric",
+          "type": "VARCHAR(64)",
+          "field": "metric"
+        },
+        {
+          "col": "trigger_value",
+          "type": "DECIMAL(18,6)",
+          "field": "triggerValue"
+        },
+        {
+          "col": "threshold",
+          "type": "BIGINT",
+          "field": "threshold"
+        },
+        {
+          "col": "unit",
+          "type": "VARCHAR(64)",
+          "field": "unit"
+        },
+        {
+          "col": "status",
+          "type": "VARCHAR(64)",
+          "field": "status"
+        },
+        {
+          "col": "status_name",
+          "type": "VARCHAR(64)",
+          "field": "statusName"
+        },
+        {
+          "col": "created_at",
+          "type": "DATETIME",
+          "field": "createdAt"
+        },
+        {
+          "col": "handled_by",
+          "type": "VARCHAR(64)",
+          "field": "handledBy"
+        },
+        {
+          "col": "handled_at",
+          "type": "DATETIME",
+          "field": "handledAt"
+        },
+        {
+          "col": "handle_remark",
+          "type": "VARCHAR(255)",
+          "field": "handleRemark"
+        },
+        {
+          "col": "create_time",
+          "type": "DATETIME",
+          "field": "—"
+        },
+        {
+          "col": "update_time",
+          "type": "DATETIME",
+          "field": "—"
+        }
+      ]
+    },
+    {
+      "table": "bff_farm_plan",
+      "label": "农事计划",
+      "source": "farmPlans",
+      "rows": 30,
+      "cols": [
+        {
+          "col": "id",
+          "type": "BIGINT",
+          "field": "—"
+        },
+        {
+          "col": "biz_id",
+          "type": "VARCHAR(64)",
+          "field": "id"
+        },
+        {
+          "col": "plan_no",
+          "type": "VARCHAR(64)",
+          "field": "planNo"
+        },
+        {
+          "col": "title",
+          "type": "VARCHAR(64)",
+          "field": "title"
+        },
+        {
+          "col": "plot_id",
+          "type": "VARCHAR(64)",
+          "field": "plotId"
+        },
+        {
+          "col": "plot_name",
+          "type": "VARCHAR(64)",
+          "field": "plotName"
+        },
+        {
+          "col": "crop",
+          "type": "VARCHAR(64)",
+          "field": "crop"
+        },
+        {
+          "col": "plan_date",
+          "type": "DATE",
+          "field": "planDate"
+        },
+        {
+          "col": "start_time",
+          "type": "TIME",
+          "field": "startTime"
+        },
+        {
+          "col": "end_time",
+          "type": "TIME",
+          "field": "endTime"
+        },
+        {
+          "col": "status",
+          "type": "VARCHAR(64)",
+          "field": "status"
+        },
+        {
+          "col": "status_name",
+          "type": "VARCHAR(64)",
+          "field": "statusName"
+        },
+        {
+          "col": "priority",
+          "type": "VARCHAR(64)",
+          "field": "priority"
+        },
+        {
+          "col": "owner",
+          "type": "VARCHAR(64)",
+          "field": "owner"
+        },
+        {
+          "col": "workers_json",
+          "type": "TEXT",
+          "field": "workers"
+        },
+        {
+          "col": "remark",
+          "type": "VARCHAR(255)",
+          "field": "remark"
+        },
+        {
+          "col": "created_at",
+          "type": "DATETIME",
+          "field": "createdAt"
+        },
+        {
+          "col": "updated_at",
+          "type": "DATETIME",
+          "field": "updatedAt"
+        },
+        {
+          "col": "create_time",
+          "type": "DATETIME",
+          "field": "—"
+        },
+        {
+          "col": "update_time",
+          "type": "DATETIME",
+          "field": "—"
+        }
+      ]
+    },
+    {
+      "table": "bff_work_order",
+      "label": "农事工单",
+      "source": "workOrders",
+      "rows": 30,
+      "cols": [
+        {
+          "col": "id",
+          "type": "BIGINT",
+          "field": "—"
+        },
+        {
+          "col": "biz_id",
+          "type": "VARCHAR(64)",
+          "field": "id"
+        },
+        {
+          "col": "task_no",
+          "type": "VARCHAR(64)",
+          "field": "taskNo"
+        },
+        {
+          "col": "plan_id",
+          "type": "BIGINT",
+          "field": "planId"
+        },
+        {
+          "col": "plan_no",
+          "type": "VARCHAR(64)",
+          "field": "planNo"
+        },
+        {
+          "col": "title",
+          "type": "VARCHAR(64)",
+          "field": "title"
+        },
+        {
+          "col": "plot_id",
+          "type": "VARCHAR(64)",
+          "field": "plotId"
+        },
+        {
+          "col": "plot_name",
+          "type": "VARCHAR(64)",
+          "field": "plotName"
+        },
+        {
+          "col": "crop",
+          "type": "VARCHAR(64)",
+          "field": "crop"
+        },
+        {
+          "col": "assignee",
+          "type": "VARCHAR(64)",
+          "field": "assignee"
+        },
+        {
+          "col": "assignee_phone",
+          "type": "VARCHAR(64)",
+          "field": "assigneePhone"
+        },
+        {
+          "col": "status",
+          "type": "VARCHAR(64)",
+          "field": "status"
+        },
+        {
+          "col": "status_name",
+          "type": "VARCHAR(64)",
+          "field": "statusName"
+        },
+        {
+          "col": "planned_at",
+          "type": "DATETIME",
+          "field": "plannedAt"
+        },
+        {
+          "col": "checkin_at",
+          "type": "DATETIME",
+          "field": "checkinAt"
+        },
+        {
+          "col": "finished_at",
+          "type": "DATETIME",
+          "field": "finishedAt"
+        },
+        {
+          "col": "checkin_location",
+          "type": "VARCHAR(255)",
+          "field": "checkinLocation"
+        },
+        {
+          "col": "content",
+          "type": "VARCHAR(255)",
+          "field": "content"
+        },
+        {
+          "col": "created_at",
+          "type": "DATETIME",
+          "field": "createdAt"
+        },
+        {
+          "col": "create_time",
+          "type": "DATETIME",
+          "field": "—"
+        },
+        {
+          "col": "update_time",
+          "type": "DATETIME",
+          "field": "—"
+        }
+      ]
+    },
+    {
+      "table": "bff_supply_item",
+      "label": "农资",
+      "source": "supplyItems",
+      "rows": 20,
+      "cols": [
+        {
+          "col": "id",
+          "type": "BIGINT",
+          "field": "—"
+        },
+        {
+          "col": "biz_id",
+          "type": "VARCHAR(64)",
+          "field": "id"
+        },
+        {
+          "col": "code",
+          "type": "VARCHAR(64)",
+          "field": "code"
+        },
+        {
+          "col": "name",
+          "type": "VARCHAR(64)",
+          "field": "name"
+        },
+        {
+          "col": "category",
+          "type": "VARCHAR(64)",
+          "field": "category"
+        },
+        {
+          "col": "category_name",
+          "type": "VARCHAR(64)",
+          "field": "categoryName"
+        },
+        {
+          "col": "spec",
+          "type": "VARCHAR(64)",
+          "field": "spec"
+        },
+        {
+          "col": "unit",
+          "type": "VARCHAR(64)",
+          "field": "unit"
+        },
+        {
+          "col": "quantity",
+          "type": "BIGINT",
+          "field": "quantity"
+        },
+        {
+          "col": "safety_stock",
+          "type": "BIGINT",
+          "field": "safetyStock"
+        },
+        {
+          "col": "price",
+          "type": "DECIMAL(18,6)",
+          "field": "price"
+        },
+        {
+          "col": "supplier",
+          "type": "VARCHAR(64)",
+          "field": "supplier"
+        },
+        {
+          "col": "warehouse",
+          "type": "VARCHAR(64)",
+          "field": "warehouse"
+        },
+        {
+          "col": "status",
+          "type": "VARCHAR(64)",
+          "field": "status"
+        },
+        {
+          "col": "status_name",
+          "type": "VARCHAR(64)",
+          "field": "statusName"
+        },
+        {
+          "col": "expiry_date",
+          "type": "DATE",
+          "field": "expiryDate"
+        },
+        {
+          "col": "updated_at",
+          "type": "DATETIME",
+          "field": "updatedAt"
+        },
+        {
+          "col": "create_time",
+          "type": "DATETIME",
+          "field": "—"
+        },
+        {
+          "col": "update_time",
+          "type": "DATETIME",
+          "field": "—"
+        }
+      ]
+    },
+    {
+      "table": "bff_pesticide_log",
+      "label": "用药记录",
+      "source": "pesticideLogs",
+      "rows": 30,
+      "cols": [
+        {
+          "col": "id",
+          "type": "BIGINT",
+          "field": "—"
+        },
+        {
+          "col": "biz_id",
+          "type": "VARCHAR(64)",
+          "field": "id"
+        },
+        {
+          "col": "log_no",
+          "type": "VARCHAR(64)",
+          "field": "logNo"
+        },
+        {
+          "col": "pesticide_name",
+          "type": "VARCHAR(64)",
+          "field": "pesticideName"
+        },
+        {
+          "col": "active_ingredient",
+          "type": "VARCHAR(64)",
+          "field": "activeIngredient"
+        },
+        {
+          "col": "formulation",
+          "type": "VARCHAR(64)",
+          "field": "formulation"
+        },
+        {
+          "col": "dilution",
+          "type": "VARCHAR(64)",
+          "field": "dilution"
+        },
+        {
+          "col": "dose",
+          "type": "DECIMAL(18,6)",
+          "field": "dose"
+        },
+        {
+          "col": "unit",
+          "type": "VARCHAR(64)",
+          "field": "unit"
+        },
+        {
+          "col": "plot_id",
+          "type": "VARCHAR(64)",
+          "field": "plotId"
+        },
+        {
+          "col": "plot_name",
+          "type": "VARCHAR(64)",
+          "field": "plotName"
+        },
+        {
+          "col": "crop",
+          "type": "VARCHAR(64)",
+          "field": "crop"
+        },
+        {
+          "col": "applied_at",
+          "type": "DATETIME",
+          "field": "appliedAt"
+        },
+        {
+          "col": "operator",
+          "type": "VARCHAR(64)",
+          "field": "operator"
+        },
+        {
+          "col": "device_code",
+          "type": "VARCHAR(64)",
+          "field": "deviceCode"
+        },
+        {
+          "col": "safe_interval_days",
+          "type": "BIGINT",
+          "field": "safeIntervalDays"
+        },
+        {
+          "col": "withdraw_end_date",
+          "type": "DATE",
+          "field": "withdrawEndDate"
+        },
+        {
+          "col": "remark",
+          "type": "VARCHAR(255)",
+          "field": "remark"
+        },
+        {
+          "col": "created_at",
+          "type": "DATETIME",
+          "field": "createdAt"
+        },
+        {
+          "col": "create_time",
+          "type": "DATETIME",
+          "field": "—"
+        },
+        {
+          "col": "update_time",
+          "type": "DATETIME",
+          "field": "—"
+        }
+      ]
+    },
+    {
+      "table": "bff_harvest_batch",
+      "label": "采收批次",
+      "source": "harvestBatches",
+      "rows": 18,
+      "cols": [
+        {
+          "col": "id",
+          "type": "BIGINT",
+          "field": "—"
+        },
+        {
+          "col": "biz_id",
+          "type": "VARCHAR(64)",
+          "field": "id"
+        },
+        {
+          "col": "batch_no",
+          "type": "VARCHAR(64)",
+          "field": "batchNo"
+        },
+        {
+          "col": "plot_id",
+          "type": "VARCHAR(64)",
+          "field": "plotId"
+        },
+        {
+          "col": "plot_name",
+          "type": "VARCHAR(64)",
+          "field": "plotName"
+        },
+        {
+          "col": "crop",
+          "type": "VARCHAR(64)",
+          "field": "crop"
+        },
+        {
+          "col": "variety",
+          "type": "VARCHAR(64)",
+          "field": "variety"
+        },
+        {
+          "col": "harvest_date",
+          "type": "DATE",
+          "field": "harvestDate"
+        },
+        {
+          "col": "quantity_kg",
+          "type": "DECIMAL(18,6)",
+          "field": "quantityKg"
+        },
+        {
+          "col": "grade",
+          "type": "VARCHAR(64)",
+          "field": "grade"
+        },
+        {
+          "col": "unit_price",
+          "type": "DECIMAL(18,6)",
+          "field": "unitPrice"
+        },
+        {
+          "col": "operator",
+          "type": "VARCHAR(64)",
+          "field": "operator"
+        },
+        {
+          "col": "status",
+          "type": "VARCHAR(64)",
+          "field": "status"
+        },
+        {
+          "col": "status_name",
+          "type": "VARCHAR(64)",
+          "field": "statusName"
+        },
+        {
+          "col": "trace_code_count",
+          "type": "BIGINT",
+          "field": "traceCodeCount"
+        },
+        {
+          "col": "remark",
+          "type": "VARCHAR(255)",
+          "field": "remark"
+        },
+        {
+          "col": "created_at",
+          "type": "DATETIME",
+          "field": "createdAt"
+        },
+        {
+          "col": "create_time",
+          "type": "DATETIME",
+          "field": "—"
+        },
+        {
+          "col": "update_time",
+          "type": "DATETIME",
+          "field": "—"
+        }
+      ]
+    },
+    {
+      "table": "bff_trace_code",
+      "label": "溯源码",
+      "source": "traceCodes",
+      "rows": 18,
+      "cols": [
+        {
+          "col": "id",
+          "type": "BIGINT",
+          "field": "—"
+        },
+        {
+          "col": "biz_id",
+          "type": "VARCHAR(64)",
+          "field": "id"
+        },
+        {
+          "col": "code",
+          "type": "VARCHAR(64)",
+          "field": "code"
+        },
+        {
+          "col": "batch_id",
+          "type": "BIGINT",
+          "field": "batchId"
+        },
+        {
+          "col": "batch_no",
+          "type": "VARCHAR(64)",
+          "field": "batchNo"
+        },
+        {
+          "col": "crop",
+          "type": "VARCHAR(64)",
+          "field": "crop"
+        },
+        {
+          "col": "plot_name",
+          "type": "VARCHAR(64)",
+          "field": "plotName"
+        },
+        {
+          "col": "status",
+          "type": "VARCHAR(64)",
+          "field": "status"
+        },
+        {
+          "col": "status_name",
+          "type": "VARCHAR(64)",
+          "field": "statusName"
+        },
+        {
+          "col": "scan_count",
+          "type": "BIGINT",
+          "field": "scanCount"
+        },
+        {
+          "col": "printed",
+          "type": "TINYINT(1)",
+          "field": "printed"
+        },
+        {
+          "col": "created_at",
+          "type": "DATETIME",
+          "field": "createdAt"
+        },
+        {
+          "col": "expire_at",
+          "type": "DATETIME",
+          "field": "expireAt"
+        },
+        {
+          "col": "create_time",
+          "type": "DATETIME",
+          "field": "—"
+        },
+        {
+          "col": "update_time",
+          "type": "DATETIME",
+          "field": "—"
+        }
+      ]
+    },
+    {
+      "table": "bff_inspection",
+      "label": "巡检",
+      "source": "inspections",
+      "rows": 12,
+      "cols": [
+        {
+          "col": "id",
+          "type": "BIGINT",
+          "field": "—"
+        },
+        {
+          "col": "biz_id",
+          "type": "VARCHAR(64)",
+          "field": "id"
+        },
+        {
+          "col": "report_no",
+          "type": "VARCHAR(64)",
+          "field": "reportNo"
+        },
+        {
+          "col": "batch_id",
+          "type": "BIGINT",
+          "field": "batchId"
+        },
+        {
+          "col": "batch_no",
+          "type": "VARCHAR(64)",
+          "field": "batchNo"
+        },
+        {
+          "col": "sample_name",
+          "type": "VARCHAR(64)",
+          "field": "sampleName"
+        },
+        {
+          "col": "sample_source",
+          "type": "VARCHAR(64)",
+          "field": "sampleSource"
+        },
+        {
+          "col": "inspect_items_json",
+          "type": "TEXT",
+          "field": "inspectItems"
+        },
+        {
+          "col": "conclusion",
+          "type": "VARCHAR(255)",
+          "field": "conclusion"
+        },
+        {
+          "col": "conclusion_name",
+          "type": "VARCHAR(64)",
+          "field": "conclusionName"
+        },
+        {
+          "col": "inspector",
+          "type": "VARCHAR(64)",
+          "field": "inspector"
+        },
+        {
+          "col": "lab",
+          "type": "VARCHAR(64)",
+          "field": "lab"
+        },
+        {
+          "col": "inspected_at",
+          "type": "DATETIME",
+          "field": "inspectedAt"
+        },
+        {
+          "col": "report_url",
+          "type": "VARCHAR(64)",
+          "field": "reportUrl"
+        },
+        {
+          "col": "created_at",
+          "type": "DATETIME",
+          "field": "createdAt"
+        },
+        {
+          "col": "create_time",
+          "type": "DATETIME",
+          "field": "—"
+        },
+        {
+          "col": "update_time",
+          "type": "DATETIME",
+          "field": "—"
+        }
+      ]
+    },
+    {
+      "table": "bff_goods",
+      "label": "商品",
+      "source": "goodsList",
+      "rows": 8,
+      "cols": [
+        {
+          "col": "id",
+          "type": "BIGINT",
+          "field": "—"
+        },
+        {
+          "col": "biz_id",
+          "type": "VARCHAR(64)",
+          "field": "id"
+        },
+        {
+          "col": "code",
+          "type": "VARCHAR(64)",
+          "field": "code"
+        },
+        {
+          "col": "name",
+          "type": "VARCHAR(64)",
+          "field": "name"
+        },
+        {
+          "col": "category",
+          "type": "VARCHAR(64)",
+          "field": "category"
+        },
+        {
+          "col": "category_name",
+          "type": "VARCHAR(64)",
+          "field": "categoryName"
+        },
+        {
+          "col": "spec",
+          "type": "VARCHAR(64)",
+          "field": "spec"
+        },
+        {
+          "col": "unit",
+          "type": "VARCHAR(64)",
+          "field": "unit"
+        },
+        {
+          "col": "price",
+          "type": "BIGINT",
+          "field": "price"
+        },
+        {
+          "col": "stock",
+          "type": "BIGINT",
+          "field": "stock"
+        },
+        {
+          "col": "status",
+          "type": "VARCHAR(64)",
+          "field": "status"
+        },
+        {
+          "col": "status_name",
+          "type": "VARCHAR(64)",
+          "field": "statusName"
+        },
+        {
+          "col": "sales_count",
+          "type": "BIGINT",
+          "field": "salesCount"
+        },
+        {
+          "col": "created_at",
+          "type": "DATETIME",
+          "field": "createdAt"
+        },
+        {
+          "col": "create_time",
+          "type": "DATETIME",
+          "field": "—"
+        },
+        {
+          "col": "update_time",
+          "type": "DATETIME",
+          "field": "—"
+        }
+      ]
+    },
+    {
+      "table": "bff_customer",
+      "label": "客户",
+      "source": "customers",
+      "rows": 8,
+      "cols": [
+        {
+          "col": "id",
+          "type": "BIGINT",
+          "field": "—"
+        },
+        {
+          "col": "biz_id",
+          "type": "VARCHAR(64)",
+          "field": "id"
+        },
+        {
+          "col": "code",
+          "type": "VARCHAR(64)",
+          "field": "code"
+        },
+        {
+          "col": "name",
+          "type": "VARCHAR(64)",
+          "field": "name"
+        },
+        {
+          "col": "contact",
+          "type": "VARCHAR(64)",
+          "field": "contact"
+        },
+        {
+          "col": "phone",
+          "type": "VARCHAR(64)",
+          "field": "phone"
+        },
+        {
+          "col": "address",
+          "type": "VARCHAR(255)",
+          "field": "address"
+        },
+        {
+          "col": "level",
+          "type": "VARCHAR(64)",
+          "field": "level"
+        },
+        {
+          "col": "level_name",
+          "type": "VARCHAR(64)",
+          "field": "levelName"
+        },
+        {
+          "col": "order_count",
+          "type": "BIGINT",
+          "field": "orderCount"
+        },
+        {
+          "col": "total_amount",
+          "type": "DECIMAL(18,6)",
+          "field": "totalAmount"
+        },
+        {
+          "col": "status",
+          "type": "VARCHAR(64)",
+          "field": "status"
+        },
+        {
+          "col": "created_at",
+          "type": "DATETIME",
+          "field": "createdAt"
+        },
+        {
+          "col": "create_time",
+          "type": "DATETIME",
+          "field": "—"
+        },
+        {
+          "col": "update_time",
+          "type": "DATETIME",
+          "field": "—"
+        }
+      ]
+    },
+    {
+      "table": "bff_order",
+      "label": "订单",
+      "source": "orders",
+      "rows": 24,
+      "cols": [
+        {
+          "col": "id",
+          "type": "BIGINT",
+          "field": "—"
+        },
+        {
+          "col": "biz_id",
+          "type": "VARCHAR(64)",
+          "field": "id"
+        },
+        {
+          "col": "order_no",
+          "type": "VARCHAR(64)",
+          "field": "orderNo"
+        },
+        {
+          "col": "customer_id",
+          "type": "BIGINT",
+          "field": "customerId"
+        },
+        {
+          "col": "customer_name",
+          "type": "VARCHAR(64)",
+          "field": "customerName"
+        },
+        {
+          "col": "contact",
+          "type": "VARCHAR(64)",
+          "field": "contact"
+        },
+        {
+          "col": "phone",
+          "type": "VARCHAR(64)",
+          "field": "phone"
+        },
+        {
+          "col": "address",
+          "type": "VARCHAR(255)",
+          "field": "address"
+        },
+        {
+          "col": "items_json",
+          "type": "TEXT",
+          "field": "items"
+        },
+        {
+          "col": "total_amount",
+          "type": "BIGINT",
+          "field": "totalAmount"
+        },
+        {
+          "col": "status",
+          "type": "VARCHAR(64)",
+          "field": "status"
+        },
+        {
+          "col": "status_name",
+          "type": "VARCHAR(64)",
+          "field": "statusName"
+        },
+        {
+          "col": "pay_method",
+          "type": "VARCHAR(64)",
+          "field": "payMethod"
+        },
+        {
+          "col": "created_at",
+          "type": "DATETIME",
+          "field": "createdAt"
+        },
+        {
+          "col": "paid_at",
+          "type": "DATETIME",
+          "field": "paidAt"
+        },
+        {
+          "col": "shipped_at",
+          "type": "DATETIME",
+          "field": "shippedAt"
+        },
+        {
+          "col": "logistics_no",
+          "type": "VARCHAR(64)",
+          "field": "logisticsNo"
+        },
+        {
+          "col": "remark",
+          "type": "VARCHAR(255)",
+          "field": "remark"
+        },
+        {
+          "col": "create_time",
+          "type": "DATETIME",
+          "field": "—"
+        },
+        {
+          "col": "update_time",
+          "type": "DATETIME",
+          "field": "—"
+        }
+      ]
+    },
+    {
+      "table": "bff_role",
+      "label": "角色",
+      "source": "roles",
+      "rows": 4,
+      "cols": [
+        {
+          "col": "id",
+          "type": "BIGINT",
+          "field": "—"
+        },
+        {
+          "col": "biz_id",
+          "type": "VARCHAR(64)",
+          "field": "id"
+        },
+        {
+          "col": "code",
+          "type": "VARCHAR(64)",
+          "field": "code"
+        },
+        {
+          "col": "name",
+          "type": "VARCHAR(64)",
+          "field": "name"
+        },
+        {
+          "col": "description",
+          "type": "VARCHAR(255)",
+          "field": "description"
+        },
+        {
+          "col": "perms_json",
+          "type": "TEXT",
+          "field": "perms"
+        },
+        {
+          "col": "data_scope",
+          "type": "VARCHAR(64)",
+          "field": "dataScope"
+        },
+        {
+          "col": "user_count",
+          "type": "BIGINT",
+          "field": "userCount"
+        },
+        {
+          "col": "created_at",
+          "type": "DATETIME",
+          "field": "createdAt"
+        },
+        {
+          "col": "create_time",
+          "type": "DATETIME",
+          "field": "—"
+        },
+        {
+          "col": "update_time",
+          "type": "DATETIME",
+          "field": "—"
+        }
+      ]
+    },
+    {
+      "table": "bff_user",
+      "label": "用户",
+      "source": "users",
+      "rows": 8,
+      "cols": [
+        {
+          "col": "id",
+          "type": "BIGINT",
+          "field": "—"
+        },
+        {
+          "col": "biz_id",
+          "type": "VARCHAR(64)",
+          "field": "id"
+        },
+        {
+          "col": "username",
+          "type": "VARCHAR(64)",
+          "field": "username"
+        },
+        {
+          "col": "name",
+          "type": "VARCHAR(64)",
+          "field": "name"
+        },
+        {
+          "col": "phone",
+          "type": "VARCHAR(64)",
+          "field": "phone"
+        },
+        {
+          "col": "email",
+          "type": "VARCHAR(64)",
+          "field": "email"
+        },
+        {
+          "col": "role_code",
+          "type": "VARCHAR(64)",
+          "field": "roleCode"
+        },
+        {
+          "col": "role_name",
+          "type": "VARCHAR(64)",
+          "field": "roleName"
+        },
+        {
+          "col": "perms_json",
+          "type": "TEXT",
+          "field": "perms"
+        },
+        {
+          "col": "plot_ids_json",
+          "type": "TEXT",
+          "field": "plotIds"
+        },
+        {
+          "col": "password_hash_json",
+          "type": "TEXT",
+          "field": "passwordHash"
+        },
+        {
+          "col": "status",
+          "type": "VARCHAR(64)",
+          "field": "status"
+        },
+        {
+          "col": "status_name",
+          "type": "VARCHAR(64)",
+          "field": "statusName"
+        },
+        {
+          "col": "last_login_at",
+          "type": "DATETIME",
+          "field": "lastLoginAt"
+        },
+        {
+          "col": "created_at",
+          "type": "DATETIME",
+          "field": "createdAt"
+        },
+        {
+          "col": "create_time",
+          "type": "DATETIME",
+          "field": "—"
+        },
+        {
+          "col": "update_time",
+          "type": "DATETIME",
+          "field": "—"
+        }
+      ]
+    },
+    {
+      "table": "bff_strategy",
+      "label": "控制策略",
+      "source": "strategies",
+      "rows": 8,
+      "cols": [
+        {
+          "col": "id",
+          "type": "BIGINT",
+          "field": "—"
+        },
+        {
+          "col": "biz_id",
+          "type": "VARCHAR(64)",
+          "field": "id"
+        },
+        {
+          "col": "strategy_no",
+          "type": "VARCHAR(64)",
+          "field": "strategyNo"
+        },
+        {
+          "col": "name",
+          "type": "VARCHAR(64)",
+          "field": "name"
+        },
+        {
+          "col": "plot_id",
+          "type": "VARCHAR(64)",
+          "field": "plotId"
+        },
+        {
+          "col": "plot_name",
+          "type": "VARCHAR(64)",
+          "field": "plotName"
+        },
+        {
+          "col": "device_type",
+          "type": "VARCHAR(64)",
+          "field": "deviceType"
+        },
+        {
+          "col": "metric",
+          "type": "VARCHAR(64)",
+          "field": "metric"
+        },
+        {
+          "col": "metric_name",
+          "type": "VARCHAR(64)",
+          "field": "metricName"
+        },
+        {
+          "col": "operator",
+          "type": "VARCHAR(64)",
+          "field": "operator"
+        },
+        {
+          "col": "threshold",
+          "type": "BIGINT",
+          "field": "threshold"
+        },
+        {
+          "col": "duration",
+          "type": "BIGINT",
+          "field": "duration"
+        },
+        {
+          "col": "action",
+          "type": "VARCHAR(64)",
+          "field": "action"
+        },
+        {
+          "col": "action_name",
+          "type": "VARCHAR(64)",
+          "field": "actionName"
+        },
+        {
+          "col": "level",
+          "type": "VARCHAR(64)",
+          "field": "level"
+        },
+        {
+          "col": "enabled",
+          "type": "TINYINT(1)",
+          "field": "enabled"
+        },
+        {
+          "col": "priority",
+          "type": "BIGINT",
+          "field": "priority"
+        },
+        {
+          "col": "created_at",
+          "type": "DATETIME",
+          "field": "createdAt"
+        },
+        {
+          "col": "updated_at",
+          "type": "DATETIME",
+          "field": "updatedAt"
+        },
+        {
+          "col": "create_time",
+          "type": "DATETIME",
+          "field": "—"
+        },
+        {
+          "col": "update_time",
+          "type": "DATETIME",
+          "field": "—"
+        }
+      ]
+    },
+    {
+      "table": "bff_control_log",
+      "label": "控制日志",
+      "source": "controlLogs",
+      "rows": 40,
+      "cols": [
+        {
+          "col": "id",
+          "type": "BIGINT",
+          "field": "—"
+        },
+        {
+          "col": "biz_id",
+          "type": "VARCHAR(64)",
+          "field": "id"
+        },
+        {
+          "col": "log_no",
+          "type": "VARCHAR(64)",
+          "field": "logNo"
+        },
+        {
+          "col": "request_id",
+          "type": "VARCHAR(64)",
+          "field": "requestId"
+        },
+        {
+          "col": "device_code",
+          "type": "VARCHAR(64)",
+          "field": "deviceCode"
+        },
+        {
+          "col": "device_name",
+          "type": "VARCHAR(64)",
+          "field": "deviceName"
+        },
+        {
+          "col": "plot_name",
+          "type": "VARCHAR(64)",
+          "field": "plotName"
+        },
+        {
+          "col": "action",
+          "type": "VARCHAR(64)",
+          "field": "action"
+        },
+        {
+          "col": "action_name",
+          "type": "VARCHAR(64)",
+          "field": "actionName"
+        },
+        {
+          "col": "operator",
+          "type": "VARCHAR(64)",
+          "field": "operator"
+        },
+        {
+          "col": "source",
+          "type": "VARCHAR(64)",
+          "field": "source"
+        },
+        {
+          "col": "source_name",
+          "type": "VARCHAR(64)",
+          "field": "sourceName"
+        },
+        {
+          "col": "status",
+          "type": "VARCHAR(64)",
+          "field": "status"
+        },
+        {
+          "col": "status_name",
+          "type": "VARCHAR(64)",
+          "field": "statusName"
+        },
+        {
+          "col": "result",
+          "type": "VARCHAR(255)",
+          "field": "result"
+        },
+        {
+          "col": "created_at",
+          "type": "DATETIME",
+          "field": "createdAt"
+        },
+        {
+          "col": "finished_at",
+          "type": "DATETIME",
+          "field": "finishedAt"
+        },
+        {
+          "col": "create_time",
+          "type": "DATETIME",
+          "field": "—"
+        },
+        {
+          "col": "update_time",
+          "type": "DATETIME",
+          "field": "—"
+        }
+      ]
+    },
+    {
+      "table": "bff_ai_diagnosis",
+      "label": "AI 诊断",
+      "source": "aiDiagnoses",
+      "rows": 12,
+      "cols": [
+        {
+          "col": "id",
+          "type": "BIGINT",
+          "field": "—"
+        },
+        {
+          "col": "biz_id",
+          "type": "VARCHAR(64)",
+          "field": "id"
+        },
+        {
+          "col": "diagnosis_no",
+          "type": "VARCHAR(64)",
+          "field": "diagnosisNo"
+        },
+        {
+          "col": "plot_id",
+          "type": "VARCHAR(64)",
+          "field": "plotId"
+        },
+        {
+          "col": "plot_name",
+          "type": "VARCHAR(64)",
+          "field": "plotName"
+        },
+        {
+          "col": "crop",
+          "type": "VARCHAR(64)",
+          "field": "crop"
+        },
+        {
+          "col": "diagnosis_type",
+          "type": "VARCHAR(64)",
+          "field": "diagnosisType"
+        },
+        {
+          "col": "diagnosis_type_name",
+          "type": "VARCHAR(64)",
+          "field": "diagnosisTypeName"
+        },
+        {
+          "col": "image_url",
+          "type": "VARCHAR(64)",
+          "field": "imageUrl"
+        },
+        {
+          "col": "conclusion",
+          "type": "VARCHAR(255)",
+          "field": "conclusion"
+        },
+        {
+          "col": "advice",
+          "type": "VARCHAR(255)",
+          "field": "advice"
+        },
+        {
+          "col": "confidence",
+          "type": "DECIMAL(18,6)",
+          "field": "confidence"
+        },
+        {
+          "col": "status",
+          "type": "VARCHAR(64)",
+          "field": "status"
+        },
+        {
+          "col": "status_name",
+          "type": "VARCHAR(64)",
+          "field": "statusName"
+        },
+        {
+          "col": "operator",
+          "type": "VARCHAR(64)",
+          "field": "operator"
+        },
+        {
+          "col": "created_at",
+          "type": "DATETIME",
+          "field": "createdAt"
+        },
+        {
+          "col": "create_time",
+          "type": "DATETIME",
+          "field": "—"
+        },
+        {
+          "col": "update_time",
+          "type": "DATETIME",
+          "field": "—"
+        }
+      ]
+    },
+    {
+      "table": "bff_report",
+      "label": "报表",
+      "source": "reports",
+      "rows": 6,
+      "cols": [
+        {
+          "col": "id",
+          "type": "BIGINT",
+          "field": "—"
+        },
+        {
+          "col": "biz_id",
+          "type": "VARCHAR(64)",
+          "field": "id"
+        },
+        {
+          "col": "report_no",
+          "type": "VARCHAR(64)",
+          "field": "reportNo"
+        },
+        {
+          "col": "name",
+          "type": "VARCHAR(64)",
+          "field": "name"
+        },
+        {
+          "col": "type",
+          "type": "VARCHAR(64)",
+          "field": "type"
+        },
+        {
+          "col": "type_name",
+          "type": "VARCHAR(64)",
+          "field": "typeName"
+        },
+        {
+          "col": "period",
+          "type": "VARCHAR(64)",
+          "field": "period"
+        },
+        {
+          "col": "status",
+          "type": "VARCHAR(64)",
+          "field": "status"
+        },
+        {
+          "col": "status_name",
+          "type": "VARCHAR(64)",
+          "field": "statusName"
+        },
+        {
+          "col": "created_at",
+          "type": "DATETIME",
+          "field": "createdAt"
+        },
+        {
+          "col": "created_by",
+          "type": "VARCHAR(64)",
+          "field": "createdBy"
+        },
+        {
+          "col": "create_time",
+          "type": "DATETIME",
+          "field": "—"
+        },
+        {
+          "col": "update_time",
+          "type": "DATETIME",
+          "field": "—"
+        }
+      ]
+    },
+    {
+      "table": "bff_open_app",
+      "label": "开放平台应用",
+      "source": "openApps",
+      "rows": 3,
+      "cols": [
+        {
+          "col": "id",
+          "type": "BIGINT",
+          "field": "—"
+        },
+        {
+          "col": "biz_id",
+          "type": "VARCHAR(64)",
+          "field": "id"
+        },
+        {
+          "col": "app_id",
+          "type": "VARCHAR(64)",
+          "field": "appId"
+        },
+        {
+          "col": "app_name",
+          "type": "VARCHAR(64)",
+          "field": "appName"
+        },
+        {
+          "col": "app_secret",
+          "type": "VARCHAR(64)",
+          "field": "appSecret"
+        },
+        {
+          "col": "status",
+          "type": "VARCHAR(64)",
+          "field": "status"
+        },
+        {
+          "col": "status_name",
+          "type": "VARCHAR(64)",
+          "field": "statusName"
+        },
+        {
+          "col": "scopes_json",
+          "type": "TEXT",
+          "field": "scopes"
+        },
+        {
+          "col": "created_at",
+          "type": "DATETIME",
+          "field": "createdAt"
+        },
+        {
+          "col": "last_access_at",
+          "type": "DATETIME",
+          "field": "lastAccessAt"
+        },
+        {
+          "col": "create_time",
+          "type": "DATETIME",
+          "field": "—"
+        },
+        {
+          "col": "update_time",
+          "type": "DATETIME",
+          "field": "—"
+        }
+      ]
+    }
+  ]
+}

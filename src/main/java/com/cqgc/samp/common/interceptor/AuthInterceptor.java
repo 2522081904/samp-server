@@ -60,6 +60,18 @@ public class AuthInterceptor implements HandlerInterceptor {
         if (uri.startsWith("/openapi/")) {
             return true;
         }
+        // BFF 契约层白名单：登录接口本身不能要求 token；
+        // 公开溯源页需要匿名访问（前端扫码页不带 token）。
+        if ("POST".equalsIgnoreCase(method) && uri.equals("/api/bff/v1/auth/login")) {
+            return true;
+        }
+        if ("GET".equalsIgnoreCase(method) && uri.startsWith("/api/bff/v1/trace/public/")) {
+            return true;
+        }
+        // 第三方用 appId/appSecret 换 token 的开放入口，本身不能要求登录态。
+        if ("POST".equalsIgnoreCase(method) && uri.equals("/api/bff/v1/open/token")) {
+            return true;
+        }
         return "GET".equalsIgnoreCase(method) && uri.startsWith("/api/v1/trace/");
     }
 

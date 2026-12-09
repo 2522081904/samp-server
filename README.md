@@ -2,6 +2,8 @@
 
 SAMP 智慧农业综合管理平台 · 后端工程。Spring Boot 3.2.5 + Java 17 + MyBatis + MySQL 8。
 
+> 后端同时提供两套接口：`/api/v1`（业务接口）与 `/api/bff/v1`（前端契约适配层）。分工与差异见下文[契约适配层（/api/bff/v1）](#契约适配层apibffv1)。
+
 ## 一、运行前准备
 
 ### 1. 环境要求
@@ -19,6 +21,9 @@ SAMP 智慧农业综合管理平台 · 后端工程。Spring Boot 3.2.5 + Java 1
 mysql -h127.0.0.1 -P3306 -uroot -p -e "CREATE DATABASE samp DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci;"
 mysql -h127.0.0.1 -P3306 -uroot -p samp < sql/schema.sql
 mysql -h127.0.0.1 -P3306 -uroot -p samp < sql/data.sql
+# BFF 的 20 张 bff_ 表（前端页面要用），见下文「3. BFF 的数据与脚本」
+mysql -h127.0.0.1 -P3306 -uroot -p samp < sql/bff_schema.sql
+mysql -h127.0.0.1 -P3306 -uroot -p samp < sql/bff_seed.sql
 ```
 
 `schema.sql` 建 28 张表，`data.sql` 写初始数据（2 个租户、9 个账号、12 台设备、576 条遥测、6 块地块、4 条策略、5 条告警、3 个批次等）。
@@ -98,6 +103,77 @@ java -jar target/samp-server-1.0.0.jar
 | 42901 | 请求过于频繁 |
 | 50001 | 服务异常 |
 
+## 契约适配层（/api/bff/v1）
+
+前端 `agri-web` 有 33 个页面，页面要的数据形状与业务接口给的不一致（扁平字段、`code = 0`、`page/size` 分页）。逐页改前端成本太大，于是在后端加一层**契约适配层（BFF）**：包 `com.cqgc.samp.web`，前缀 `/api/bff/v1`，68 个端点，按页面需要直接返回数据。
+
+它与 `/api/v1` 那套**并行共存**：legacy 的 13 个 controller、26 个端点和 28 张业务表**业务语义**一个字节都没动——`com.cqgc.samp.controller` 包内没有任何修改。整个改动中**唯一**落在 legacy 包内的文件是 `common/interceptor/AuthInterceptor.java`：只追加了 3 条 BFF 免登录白名单（`+12` 行、`0` 删除，见下文「四条语义差异」第 4 条），legacy 自己的鉴权分支一行未改。最终形态是**同一份 MySQL、同一个 8080 进程上同时跑着两套接口**：
+
+```
+agri-web（33 个页面） ──> /api/bff/v1 ──> Spring Boot :8080 ──> MySQL samp
+newman / 接口契约文档 ──> /api/v1      ──> （同一个 :8080 进程、同一个库）
+```
+
+### 1. 两套前缀对照
+
+| 项       | 业务接口 `/api/v1`                     | 契约适配层 `/api/bff/v1`             |
+| -------- | -------------------------------------- | ------------------------------------ |
+| 实现包   | `com.cqgc.samp.controller`             | `com.cqgc.samp.web`                  |
+| 端点数   | 26 个（13 个 controller；API-24 暂缓） | 68 个                                |
+| 服务对象 | 接口契约文档、newman 集合              | 前端 `agri-web` 的 33 个页面         |
+| 数据落点 | 28 张业务表                            | 20 张 `bff_` 表，另 1 张由代码自动建 |
+
+`web/` 是新增包；下文「三、工程结构」的目录树已补上 `web/` 一行，末尾按 legacy、`web/`、合计三组分别给出 java 文件数与行数。
+
+### 2. 四条语义差异
+
+这四条是联调时最容易踩的坑，两套接口故意不一致：
+
+1. **成功码**：legacy 是 `code = 200`，BFF 是 `code = 0`。
+2. **分页**：legacy 入参 `current` / `size`，响应 `records` / `total` / `current` / `size`；BFF 入参 `page` / `size`，响应 `page` / `size` / `total` / `list`。
+3. **业务错误**：legacy 返回真实 HTTP 4xx / 5xx；BFF 一律返回 HTTP 200，错误码放在 `body.code`。原因是前端 `agri-web` 的 axios 拦截器只认 `body.code`，返真 4xx 会把响应体里的 `message` 丢掉，页面只剩一句「请求失败」。
+4. **免登录白名单**：BFF 只有三个入口不参与 JWT 校验——`POST /api/bff/v1/auth/login`、`GET /api/bff/v1/trace/public/**`、`POST /api/bff/v1/open/token`。
+
+所以断言不能混着跑：`docs/test/G02-SAMP-API.postman_collection.json` 覆盖的是 legacy 那 26 个端点（`code = 200`、`records/current/size`），把请求指到 BFF 会整片失败。
+
+### 3. BFF 的数据与脚本
+
+BFF 不复用业务表，数据落在 20 张 `bff_` 前缀的新表里，下表行数是种子数据的实际行数：
+
+| 表                  | 行数 | 表                 | 行数 |
+| ------------------- | ---- | ------------------ | ---- |
+| `bff_plot`          | 8    | `bff_goods`        | 8    |
+| `bff_device`        | 48   | `bff_customer`     | 8    |
+| `bff_alarm`         | 60   | `bff_order`        | 24   |
+| `bff_farm_plan`     | 30   | `bff_role`         | 4    |
+| `bff_work_order`    | 30   | `bff_user`         | 8    |
+| `bff_supply_item`   | 20   | `bff_strategy`     | 8    |
+| `bff_pesticide_log` | 30   | `bff_control_log`  | 40   |
+| `bff_harvest_batch` | 18   | `bff_ai_diagnosis` | 12   |
+| `bff_trace_code`    | 18   | `bff_report`       | 6    |
+| `bff_inspection`    | 12   | `bff_open_app`     | 3    |
+
+以上合计 395 行。建表与种子：
+
+- `sql/bff_schema.sql`：41 条 DROP+CREATE 语句，建上述 20 张表。
+- `sql/bff_seed.sql`：21 条 INSERT，写上述种子数据。
+- `scripts/gen_bff_sql.mjs`：上面两份 SQL 的**生成器**（Node ESM，无第三方依赖）。它直接 `import` 前端工程的种子集合 `agri-web/src/mock/db.js`，按值的实际类型推列类型（boolean→`TINYINT(1)`、整数→`BIGINT`、小数→`DECIMAL(18,6)`、数组/对象→`*_json TEXT`、其余字符串→`VARCHAR(64/128/255/512/1024)` 或 `TEXT`），顺手写出 `sql/_columns.json` 与本表行数的自查。**不要手改上面两份 SQL**，改数据就重跑生成器。
+- 生成器怎么跑：`BFF_DB_JS=<agri-web 绝对路径>/src/mock/db.js node scripts/gen_bff_sql.mjs`（把 `<agri-web 绝对路径>` 换成你本机前端工程的位置）。`BFF_DB_JS` 必填：种子数据在前端工程里，本仓库单独 clone 时同级与上级都没有 `agri-web/`，直接跑会报 `Error: 找不到前端种子文件 agri-web/src/mock/db.js，请用环境变量 BFF_DB_JS 指定其绝对路径。已尝试：<repo>/agri-web/src/mock/db.js 与 <repo>/../agri-web/src/mock/db.js`。可选 `BFF_SQL_DIR` / `BFF_REPORT_DIR` 改输出目录，默认写回 `sql/` 与 `reports/`。
+- `bff_farm_record` 不在脚本里，由代码 `@PostConstruct` 执行 `CREATE TABLE IF NOT EXISTS` 自动建。
+- `bff_control_log` 另有 4 列不在 `db.js` 种子里、由 A04 下发指令时写入：`params_json TEXT`（指令参数，JSON 文本）、`remark VARCHAR(255)`、`device_type VARCHAR(32)`、`plot_id VARCHAR(64)`（后两列是下发时设备快照）。因此 `sql/bff_schema.sql` 的这张表比生成器默认输出多 4 列；生成器里用 `EXTRA_COLUMNS` 白名单保持，重跑不会把它抹掉。种子数据这 4 列为 `NULL`，行数仍是 40。
+- 原有 28 张业务表一行没改，legacy 的查询与断言不受影响。
+
+### 4. 前端如何切到 BFF
+
+只改 `agri-web/.env.development` 两行：
+
+```bash
+VITE_API_BASE_URL=/api/bff/v1
+VITE_USE_MOCK=false
+```
+
+Vite 的 `/api` 代理原样转发到 8080（不改写路径），前端请求 `/api/bff/v1/...` 到后端仍是 `/api/bff/v1/...`。演示账号 `admin` / `admin123`，登录以 `sys_user` 为准，`bff_user` 只补展示字段（两个身份源）。
+
 ## 三、工程结构
 
 ```
@@ -109,13 +185,15 @@ src/main/java/com/cqgc/samp/
 ├── config/                     MyBatis、Web、属性绑定
 ├── controller/                 13 个（Auth/Device/Telemetry/Control/Plot/Farm/
 │                               Supply/Trace/Alarm/Analysis/Order/User/OpenApi）
+├── web/                        契约适配层（BFF）：13 个 controller、68 个端点，
+│                              前缀 /api/bff/v1，按前端页面需要返回数据
 ├── service/ + service/impl/    13 + 13
 ├── mapper/                     14 个 MyBatis 接口
 ├── entity/                     28 个，与 28 张表一一对应
 └── dto/                        38 个请求/响应对象
 ```
 
-137 个 java 文件，5,957 行。
+上表是 legacy 口径：137 个 java 文件，5,969 行。`web/`（BFF）是后加的独立包，61 个 java 文件、11,404 行，不计入这两个数；合计 198 个 java 文件、17,373 行。
 
 `docs/deliverables/` 存放实训阶段评审的正式交付文档（T05/T06/T07/T10/T11，docx + pdf），说明见其中的 README。
 

@@ -157,6 +157,7 @@ BFF 不复用业务表，数据落在 20 张 `bff_` 前缀的新表里，下表�
 
 - `sql/bff_schema.sql`：41 条 DROP+CREATE 语句，建上述 20 张表。
 - `sql/bff_seed.sql`：21 条 INSERT，写上述种子数据。
+- `sql/bff_accounts.sql`：3 条语句，把前端登录页要的 8 个演示账号在 legacy 的 `sys_user` / `sys_user_role` 里补齐——`ops02` / `farmer02` / `farmer03` / `supervisor01` / `supervisor02` 这 5 个在 `sql/data.sql` 的 9 条账号基线里并不存在，另把 `ops01` 的口令校正到同一口径。口令与 `SystemService` 的种子常量一致：`admin` 是 `admin123`，其余都是 `Agri@2026`；`password` 直接写 BCrypt 哈希，认证仍只读 `sys_user`（`bff_user` 只补展示字段）。它与 `sql/data.sql` **并存、不替换**后者，且可重复执行（`sys_user` 走 `uk_username`、`sys_user_role` 走 `uk_user_role` 的 `ON DUPLICATE KEY UPDATE`），重跑不新增行、也不改变登录结果；`supervisor02` 有意保持停用（`sys_user.status = 0` + `bff_user.status = 'DISABLED'`），用来演示前端的停用分支。
 - `scripts/gen_bff_sql.mjs`：上面两份 SQL 的**生成器**（Node ESM，无第三方依赖）。它直接 `import` 前端工程的种子集合 `agri-web/src/mock/db.js`，按值的实际类型推列类型（boolean→`TINYINT(1)`、整数→`BIGINT`、小数→`DECIMAL(18,6)`、数组/对象→`*_json TEXT`、其余字符串→`VARCHAR(64/128/255/512/1024)` 或 `TEXT`），顺手写出 `sql/_columns.json` 与本表行数的自查。**不要手改上面两份 SQL**，改数据就重跑生成器。
 - 生成器怎么跑：`BFF_DB_JS=<agri-web 绝对路径>/src/mock/db.js node scripts/gen_bff_sql.mjs`（把 `<agri-web 绝对路径>` 换成你本机前端工程的位置）。`BFF_DB_JS` 必填：种子数据在前端工程里，本仓库单独 clone 时同级与上级都没有 `agri-web/`，直接跑会报 `Error: 找不到前端种子文件 agri-web/src/mock/db.js，请用环境变量 BFF_DB_JS 指定其绝对路径。已尝试：<repo>/agri-web/src/mock/db.js 与 <repo>/../agri-web/src/mock/db.js`。可选 `BFF_SQL_DIR` / `BFF_REPORT_DIR` 改输出目录，默认写回 `sql/` 与 `reports/`。
 - `bff_farm_record` 不在脚本里，由代码 `@PostConstruct` 执行 `CREATE TABLE IF NOT EXISTS` 自动建。
